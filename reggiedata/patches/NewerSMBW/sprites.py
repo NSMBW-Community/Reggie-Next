@@ -1372,19 +1372,19 @@ class SpriteImage_TileEventNewer(common.SpriteImage_TileEvent):  # 191
 
 
 class SpriteImage_NewerHuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
+    def __init__(self, parent):
+        super().__init__(
+            parent,
+            1.5,
+        )
+        self.yOffset = -5 / self.scale
+
     @staticmethod
     def loadImages():
-        if 'HuckitCrabWhiteR' in ImageCache:
-            return
-        Huckitcrab = SLib.GetImage('huckit_crab.png')
-        Wintercrab = SLib.GetImage('huckit_crab_white.png')
-        if Wintercrab is None:
-            return
-
-        ImageCache['HuckitCrabL'] = QtGui.QPixmap.fromImage(Huckitcrab)
-        ImageCache['HuckitCrabR'] = QtGui.QPixmap.fromImage(Huckitcrab.mirrored(True, False))
-        ImageCache['HuckitCrabWhiteL'] = QtGui.QPixmap.fromImage(Wintercrab)
-        ImageCache['HuckitCrabWhiteR'] = QtGui.QPixmap.fromImage(Wintercrab.mirrored(True, False))
+        SLib.loadIfNotInImageCache('HuckitCrabL', 'huckit_crab_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabR', 'huckit_crab_right.png')
+        SLib.loadIfNotInImageCache('HuckitCrabWhiteL', 'huckit_crab_white_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabWhiteR', 'huckit_crab_white_right.png')
 
     def dataChanged(self):
         info = self.parent.spritedata[5]
@@ -1395,14 +1395,14 @@ class SpriteImage_NewerHuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
             return
         if info == 1:
             self.image = ImageCache[f'HuckitCrab{colour}R']
-            self.xOffset = 0
+            self.xOffset = -2 / self.scale
         else:
             if info == 13:
                 self.image = ImageCache[f'HuckitCrab{colour}R']
-                self.xOffset = 0
+                self.xOffset = -2 / self.scale
             else:
                 self.image = ImageCache[f'HuckitCrab{colour}L']
-                self.xOffset = -16
+                self.xOffset = -22 / self.scale
 
         super().dataChanged()
 

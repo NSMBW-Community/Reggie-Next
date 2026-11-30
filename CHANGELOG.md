@@ -15,7 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The "Unsupported Settings" error message is now translatable.
 - Added/updated image previews for sprites:
-  - 280, 362, 471
+  - 195, 280, 362, 471
+- Added/updated image previews for (Newer) sprites:
+  - 195
 - The `spritetex` sprite field type has been renamed to `valuelist`.
 
 ## [5.0.2] - 2026-11-21

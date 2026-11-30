@@ -4451,27 +4451,27 @@ class SpriteImage_MegaUrchin(SLib.SpriteImage_Static):  # 194
 
 
 class SpriteImage_HuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
+    def __init__(self, parent):
+        super().__init__(
+            parent,
+            1.5,
+        )
+        self.yOffset = -5 / self.scale
+
     @staticmethod
     def loadImages():
-        if 'HuckitCrabR' in ImageCache:
-            return
-
-        huckit_crab = SLib.GetImage('huckit_crab.png')
-        if huckit_crab is None:
-            return
-
-        ImageCache['HuckitCrabL'] = QtGui.QPixmap.fromImage(huckit_crab)
-        ImageCache['HuckitCrabR'] = QtGui.QPixmap.fromImage(huckit_crab.mirrored(True, False))
+        SLib.loadIfNotInImageCache('HuckitCrabL', 'huckit_crab_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabR', 'huckit_crab_right.png')
 
     def dataChanged(self):
         direction = self.parent.spritedata[5]
 
         if direction == 1: # Right
             self.image = ImageCache['HuckitCrabR']
-            self.xOffset = 0
+            self.xOffset = -2 / self.scale
         else: # Left
             self.image = ImageCache['HuckitCrabL']
-            self.xOffset = -16
+            self.xOffset = -22 / self.scale
 
         super().dataChanged()
 
