@@ -2,12 +2,17 @@ import os
 import re
 from xml.etree import ElementTree as etree
 
+# Handles various compatibility updates for game patches
+# designed for older versions of Reggie Next.
+
 def update_main(path: str) -> None:
     """
     Updates a gamedef's main.xml
     """
     with open(path, 'r', encoding='utf-8', newline='') as f:
         data = f.read()
+
+    new_data = data
 
     # Fix old references
     regex_strings = [
@@ -18,10 +23,13 @@ def update_main(path: str) -> None:
     ]
 
     for pattern, replace in regex_strings:
-        data = re.sub(pattern, replace, data)
+        new_data = re.sub(pattern, replace, data)
+
+    if new_data == data:
+        return
 
     with open(path, 'w', encoding='utf-8', newline='') as file_out:
-        file_out.write(data)
+        file_out.write(new_data)
 
 
 def update_spritedata(path: str) -> None:
@@ -31,6 +39,8 @@ def update_spritedata(path: str) -> None:
     with open(path, 'r', encoding='utf-8', newline='') as f:
         data = f.read()
 
+    new_data = data
+
     # Fix old references
     strings = [
         ("<spritetex",  "<valuelist"),
@@ -38,10 +48,13 @@ def update_spritedata(path: str) -> None:
     ]
 
     for old, new in strings:
-        data = data.replace(old, new)
+        new_data = data.replace(old, new)
+
+    if new_data == data:
+        return
 
     with open(path, 'w', encoding='utf-8', newline='') as file_out:
-        file_out.write(data)
+        file_out.write(new_data)
 
 
 def update_sprites_module(filename: str) -> None:
@@ -49,10 +62,10 @@ def update_sprites_module(filename: str) -> None:
     Fixes compatibility issues with sprites.py modules made for older versions of Reggie Next
     """
     with open(filename, 'r', encoding='utf-8', newline='') as f:
-        orig_data = f.read()
+        data = f.read()
 
     # Fix the import
-    new_data = orig_data.replace("PyQt5", "PyQt6")
+    new_data = data.replace("PyQt5", "PyQt6")
 
     # Common PyQt5 -> 6 changes that need to be fixed
     pyqt_strings = [
@@ -85,6 +98,9 @@ def update_sprites_module(filename: str) -> None:
 
     # Fix (very rarely used) references to the sprite ID
     new_data = new_data.replace("parent.type", "parent.sprite_num")
+
+    if new_data == data:
+        return
 
     # All done, save the file
     with open(filename, 'w', encoding='utf-8', newline='') as file_out:

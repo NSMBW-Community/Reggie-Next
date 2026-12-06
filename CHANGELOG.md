@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Selecting multiple sprites of the same ID now allows for them to be edited in batch.
 
+### Fixed
+
+- Game patch files will no longer be written if the file was not modified. This fixes some programs thinking the files were modified.
+
 ### Changed
 
 - The "Unsupported Settings" error message is now translatable.
