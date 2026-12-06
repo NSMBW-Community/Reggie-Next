@@ -4,9 +4,9 @@
 ## Building Reggie Next
 
 1. You need to have at least Python 3.12, so make sure to install it and add it to `PATH` on Windows.
-1. Run the following command to install the required dependencies:
+1. Run the following command in this directory to install the required dependencies:
     ```
-    pip install PyQt6 nsmblib pyinstaller
+    pip install -r requirements.txt
     ```
 1. (Optional) You can change the version number by editing the `ReggieVersion` string in the `/src/data/globals_.py` file.
 1. (Optional) You can install [UPX][https://upx.github.io/] and add it to PATH. This may decrease the size of the built executable.
