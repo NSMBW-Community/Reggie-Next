@@ -11,10 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Selecting multiple sprites of the same ID now allows for them to be edited in batch.
 
-### Fixed
-
-- Game patch files will no longer be written if the file was not modified. This fixes some programs thinking the files were modified.
-
 ### Changed
 
 - The "Unsupported Settings" error message is now translatable.
@@ -23,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added/updated image previews for (Newer) sprites:
   - 195
 - The `spritetex` sprite field type has been renamed to `valuelist`.
+
+### Fixed
+
+- Game patch files will no longer be written if the file was not modified. This fixes some programs thinking the files were modified.
 
 ## [5.0.2] - 2026-11-21
 
