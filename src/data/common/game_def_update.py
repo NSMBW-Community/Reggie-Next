@@ -23,7 +23,7 @@ def update_main(path: str) -> None:
     ]
 
     for pattern, replace in regex_strings:
-        new_data = re.sub(pattern, replace, data)
+        new_data = re.sub(pattern, replace, new_data)
 
     if new_data == data:
         return
@@ -48,7 +48,7 @@ def update_spritedata(path: str) -> None:
     ]
 
     for old, new in strings:
-        new_data = data.replace(old, new)
+        new_data = new_data.replace(old, new)
 
     if new_data == data:
         return
