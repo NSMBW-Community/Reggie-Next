@@ -1263,6 +1263,10 @@
                     <string id="label">Reload Spritedata</string>
                     <string id="tooltip">Reload the spritedata file, including any changes made since the level was loaded</string>
                 </section>
+                <section id="reload_entrances">
+                    <string id="label">Reload Entrances</string>
+                    <string id="tooltip">Reload the entrancedata file, including any changes made since the level was loaded</string>
+                </section>
             </section>
         </section>
         <section id="help">

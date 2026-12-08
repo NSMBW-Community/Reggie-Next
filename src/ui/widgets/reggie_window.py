@@ -394,6 +394,7 @@ class ReggieWindow(QtWidgets.QMainWindow):
             lmenu.addSeparator()
             lmenu.addAction(self.action_list['reloadgfx'])
             lmenu.addAction(self.action_list['reloaddata'])
+            lmenu.addAction(self.action_list['reloadent'])
 
         hmenu = menubar.addMenu(globals_.trans.string('menu_bar.help.name'))
         self.setup_help_menu(hmenu)
@@ -518,6 +519,7 @@ class ReggieWindow(QtWidgets.QMainWindow):
             ), (
                 'reloadgfx',
                 'reloaddata',
+                'reloadent',
             ), (
                 'infobox',
                 'helpbox',

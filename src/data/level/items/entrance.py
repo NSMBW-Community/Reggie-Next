@@ -156,6 +156,7 @@ class EntranceItem(LevelEditorItem):
         """
         Creates an entrance with specific data
         """
+        # TODO: Load this with game patch, support reloading it with Reload toggle
         if EntranceItem.EntranceImages is None:
             ei = []
             src = QtGui.QPixmap(os.path.join(get_reggiedata_folder(), 'entrances.png'))

@@ -570,6 +570,22 @@ def LoadEntranceData() -> None:
         QtWidgets.QMessageBox.warning(None, globals_.trans.string('error.title.error'), repr(errortext))
 
 
+def ReloadEntranceData():
+    """
+    Reload the entire entrancedata and other resources
+    """
+    # TODO: Reload entrance item icons
+    LoadEntranceData()
+
+    # Reload spritedata editor
+    entrance = globals_.mainWindow.entrance_editor.ent
+    if entrance is not None:
+        globals_.mainWindow.entrance_editor.set_entrance(entrance, True)
+
+    # Update list
+    globals_.mainWindow.palette_dock.entrance_tab.entrance_list.update()
+
+
 def ReloadSpritedata():
     """
     Reload the entire spritedata
@@ -997,6 +1013,9 @@ def LoadMenuActions(mw: "ReggieWindow") -> None:
             'reloaddata', ReloadSpritedata, GetIcon('arrow-circle-double-135-rocket'), globals_.trans.string_dict('menu_bar.settings.item.reload_spritedata'), GetKeybind('reloaddata')
         ),
         MenuAction(
+            'reloadent', ReloadEntranceData, GetIcon('arrow-circle-double-135-door'), globals_.trans.string_dict('menu_bar.settings.item.reload_entrances'), GetKeybind('reloadent')
+        ),
+        MenuAction(
             'infobox', lambda: AboutDialog().exec(), GetAppIcon(), globals_.trans.string_dict('menu_bar.help.item.about_reggie'), GetKeybind('infobox')
         ),
         MenuAction(
@@ -1077,6 +1096,7 @@ def LoadToolbarActionsLists() -> None:
         ToolbarAction('deletearea', globals_.trans.string('menu_bar.settings.item.delete_area.label'), False),
         ToolbarAction('reloadgfx', globals_.trans.string('menu_bar.settings.item.reload_tilesets.label'), False),
         ToolbarAction('reloaddata', globals_.trans.string('menu_bar.settings.item.reload_spritedata.label'), False),
+        ToolbarAction('reloadent', globals_.trans.string('menu_bar.settings.item.reload_entrances.label'), False),
     )
     globals_.HelpActions = (
         ToolbarAction('infobox', globals_.trans.string('menu_bar.help.item.about_reggie.label'), False),
@@ -1284,6 +1304,7 @@ def LoadDefaultKeybinds() -> None:
         Keybind("deletearea", globals_.trans.string("menu_bar.settings.item.delete_area.label"), "Ctrl+Alt+D"),
         Keybind("reloadgfx", globals_.trans.string("menu_bar.settings.item.reload_tilesets.label"), "Ctrl+Shift+R"),
         Keybind("reloaddata", globals_.trans.string("menu_bar.settings.item.reload_spritedata.label"), None),
+        Keybind("reloadent", globals_.trans.string("menu_bar.settings.item.reload_entrances.label"), None),
     ]
     globals_.HelpKeybinds = [
         Keybind("infobox", globals_.trans.string("menu_bar.help.item.about_reggie.label"), "Ctrl+Shift+I"),
