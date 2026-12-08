@@ -604,7 +604,11 @@
       <entry value="0">Normal</entry>
       <entry value="1">Snowball</entry>
     </valuelist>
-    <dualbox nybble="11.4" title1="Starts Rolling Left" title2="Starts Rolling Right" comment="This determines which direction the Spiked Ball will begin rolling in." requirednybble="5.3" requiredval="0"/>
+    <list nybble="11.3-11.4" title="Direction" comment="This determines which direction the Spiked Ball will begin rolling in." comment2="A value of 3 is idential to Toward Nearest Player." requirednybble="5.3" requiredval="0">
+      <entry value="0">Left</entry>
+      <entry value="1">Right</entry>
+      <entry value="2">Toward Nearest Player</entry>
+    </list>
     <list nybble="12.3-12.4" title="Speed" comment="This determines how fast the Spiked Ball rolls." requirednybble="5.3" requiredval="0">
       <entry value="0">Stopped</entry>
       <entry value="1">Slow</entry>
@@ -615,7 +619,9 @@
       <entry value="0">Really Slow</entry>
       <entry value="1">Same Momentum</entry>
     </list>
+    <checkbox nybble="5.4" title="Spawned by Rolling Object Spawner" comment="This is enabled on all Spiked Balls spawned by [204] Rolling Object Spawner"/>
     <checkbox nybble="5.3" title="Spawned by Giant Ice Block" comment="When enabled, the Spiked Ball will lack collision and cannot be moved." comment2="This is enabled on all Spiked Balls created by [280] Giant Ice Block."/>
+    <value nybble="8" title="Useless Value 8" comment="This is set to 3 on Spiked Balls spawned by [204] Rolling Object Spawner, however it serves no purpose in-game."/>
   </sprite> <!-- #63: Spiked Ball / Snowball -->
 
   <sprite id="78" name="Bouncy Cloud" noyoshi="True" notes="A cloud platform with a happy face that the player can bounce on to jump really high. NewerSMBW adds more style options including Mushrooms and Checkered Block." files="lift_trampoline.arc">
