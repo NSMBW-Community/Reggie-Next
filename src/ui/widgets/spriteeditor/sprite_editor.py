@@ -846,11 +846,7 @@ class SpriteEditorWidget(AbstractSpriteEditorWidget):
             QtWidgets.QMessageBox.warning(None, globals_.trans.string('dialog.sprite_resize.title'), globals_.trans.string('dialog.sprite_resize.not_available'))
             return
 
-        dlg = ResizeChoiceDialog(self.spritetype)
-
-        # only contine if the user pressed "OK"
-        if dlg.exec() != QtWidgets.QDialog.DialogCode.Accepted:
-            return
+        ResizeChoiceDialog(self.spritetype).exec()
 
     def data_updated(self, data: bytes) -> None:
         """
