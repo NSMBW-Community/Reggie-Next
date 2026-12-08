@@ -221,7 +221,12 @@ class SpriteList(QtWidgets.QWidget):
         self.table.setItem(row, 0, id_item)
 
         # Also add the sprite name
-        name_item = QtWidgets.QTableWidgetItem(globals_.Sprites[sprite.sprite_num].name)
+        if sprite.sprite_num >= globals_.NumSprites or globals_.Sprites[sprite.sprite_num] is None:
+            name = globals_.trans.string('common.unknown_upper')
+        else:
+            name = globals_.Sprites[sprite.sprite_num].name
+
+        name_item = QtWidgets.QTableWidgetItem(name)
         name_item.setData(QtCore.Qt.ItemDataRole.UserRole, sprite)
         name_item.setFlags(name_item.flags() & ~QtCore.Qt.ItemFlag.ItemIsEditable)
         self.table.setItem(row, 1, name_item)
@@ -277,7 +282,12 @@ class SpriteList(QtWidgets.QWidget):
         self.table.setItem(row, 0, id_item)
 
         # Also add the sprite name
-        name_item = QtWidgets.QTableWidgetItem(globals_.Sprites[sprite.sprite_num].name)
+        if sprite.sprite_num >= globals_.NumSprites or globals_.Sprites[sprite.sprite_num] is None:
+            name = globals_.trans.string('common.unknown_upper')
+        else:
+            name = globals_.Sprites[sprite.sprite_num].name
+
+        name_item = QtWidgets.QTableWidgetItem(name)
         name_item.setData(QtCore.Qt.ItemDataRole.UserRole, sprite)
         name_item.setFlags(name_item.flags() & ~QtCore.Qt.ItemFlag.ItemIsEditable)
         self.table.setItem(row, 1, name_item)

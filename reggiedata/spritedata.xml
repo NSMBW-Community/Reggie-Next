@@ -674,18 +674,24 @@
   </sprite> <!-- #62: Spinning Fire Bar -->
 
   <sprite id="63" name="Spiked Ball" notes="A loose Spiked Ball that will also destroy certain types of blocks." files="iron_ball.arc">
-    <dualbox nybble="11.4" title1="Starts Rolling Left" title2="Starts Rolling Right" comment="This determines which direction the Spiked Ball will begin rolling in." requirednybble="5.3" requiredval="0"/>
+    <list nybble="11.3-11.4" title="Direction" comment="This determines which direction the Spiked Ball will begin rolling in." comment2="A value of 3 is idential to Toward Nearest Player." requirednybble="5.3" requiredval="0">
+      <entry value="0">Left</entry>
+      <entry value="1">Right</entry>
+      <entry value="2">Toward Nearest Player</entry>
+    </list>
     <list nybble="12.3-12.4" title="Speed" comment="This determines how fast the Spiked Ball rolls." requirednybble="5.3" requiredval="0">
-      <entry value="0">Stopped</entry>
-      <entry value="1">Slow</entry>
-      <entry value="2">Medium</entry>
-      <entry value="3">Fast</entry>
+      <entry value="0">Stopped (0.0)</entry>
+      <entry value="1">Slow (1.0)</entry>
+      <entry value="2">Medium (1.5)</entry>
+      <entry value="3">Fast (2.0)</entry>
     </list>
     <list nybble="9.4" title="Speed After Hitting Wall" comment="This determines if the Spiked Ball will slow down after hitting a wall." requirednybble="5.3" requiredval="0">
       <entry value="0">Really Slow</entry>
       <entry value="1">Same Momentum</entry>
     </list>
+    <checkbox nybble="5.4" title="Spawned by Rolling Object Spawner" comment="This is enabled on all Spiked Balls spawned by [204] Rolling Object Spawner"/>
     <checkbox nybble="5.3" title="Spawned by Giant Ice Block" comment="When enabled, the Spiked Ball will lack collision and cannot be moved." comment2="This is enabled on all Spiked Balls created by [280] Giant Ice Block."/>
+    <value nybble="8" title="Useless Value 8" comment="This is set to 3 on Spiked Balls spawned by [204] Rolling Object Spawner, however it serves no purpose in-game."/>
   </sprite> <!-- #63: Spiked Ball -->
 
   <sprite id="64" name="Effect - Thick Fog" notes="This adds a thick rolling fog effect to the level that can be used with or without a Location ID.&lt;br&gt;The fog will make Non-location Lava/Poisoned Water function just like Water if it is added into the level after the liquids. You can avoid this by adding the fog and then re-adding the Lava/Poisoned Water, or by placing the liquids in their own separate locations." files="obj_envfog.arc">
@@ -1113,13 +1119,18 @@
   </sprite> <!-- #97: (Unused) Rotation Controlled Block -->
 
   <sprite id="98" name="Giant Spiked Ball" notes="A large loose Spiked Ball that will also destroy certain types of blocks." files="iron_ball.arc">
-    <dualbox nybble="11.4" title1="Starts Rolling Left" title2="Starts Rolling Right" comment="This determines which direction the Spiked Ball will begin rolling in."/>
-    <list nybble="12.3-12.4" title="Speed" comment="This determines how fast the Spiked Ball rolls.">
-      <entry value="0">Stopped</entry>
-      <entry value="1">Slow</entry>
-      <entry value="2">Fast</entry>
+    <list nybble="11.3-11.4" title="Direction" comment="This determines which direction the Spiked Ball will begin rolling in." comment2="A value of 3 is idential to Toward Nearest Player." requirednybble="5.3" requiredval="0">
+      <entry value="0">Left</entry>
+      <entry value="1">Right</entry>
+      <entry value="2">Toward Nearest Player</entry>
     </list>
-    <list nybble="9.4" title="Speed After Hitting Wall" comment="This determines if the Spiked Ball will slow down after hitting a wall.">
+    <list nybble="12.3-12.4" title="Speed" comment="This determines how fast the Spiked Ball rolls." requirednybble="5.3" requiredval="0">
+      <entry value="0">Stopped (0.0)</entry>
+      <entry value="1">Slow (1.0)</entry>
+      <entry value="2">Medium (1.5)</entry>
+      <entry value="3">Fast (2.0)</entry>
+    </list>
+    <list nybble="9.4" title="Speed After Hitting Wall" comment="This determines if the Spiked Ball will slow down after hitting a wall." requirednybble="5.3" requiredval="0">
       <entry value="0">Really Slow</entry>
       <entry value="1">Same Momentum</entry>
     </list>
@@ -2510,15 +2521,15 @@
     <dualbox nybble="5.4" title1="Spawns Spiked Balls" title2="Spawns Rolling Barrels" comment="This determines which object the spawner will create."/>
     <value nybble="3-4" title="Deactivation Event ID" comment="While this Event ID is triggered, the spawner will not spawn any Spiked Balls." idtype="Triggering Event" requirednybble="5.4" requiredval="0"/> <!-- Appears only for Spiked Balls -->
     <list nybble="8.3-8.4" title="Speed" comment="This determines the speed of the spawned spike ball." comment2="Stopped spike balls will still be affected by the terrain they are resting on. This corresponds to nybble 12 on sprite [63]." requirednybble="5.4" requiredval="0"> <!-- Appears only for Spiked Balls -->
-      <entry value="0">Stopped</entry>
-      <entry value="1">Slow</entry>
-      <entry value="2">Medium</entry>
-      <entry value="3">Fast</entry>
+      <entry value="0">Stopped (0.0)</entry>
+      <entry value="1">Slow (1.0)</entry>
+      <entry value="2">Medium (1.5)</entry>
+      <entry value="3">Fast (2.0)</entry>
     </list>
     <list nybble="9.3-9.4" title="Direction" comment="This determines the direction in which the spawned objects will roll in." comment2="Value 3 is identical to value 2. Higher values than 3 for the Rolling Barrels cause an out-of-bounds read, which probably leads to unexpected results." requirednybble="8">
       <entry value="0">Left</entry>
       <entry value="1">Right</entry>
-      <entry value="2">Toward closest player</entry>
+      <entry value="2">Toward Nearest Player</entry>
     </list> <!-- Appears only if Speed > 0 -->
     <value nybble="10" title="Maximum Number of Objects" comment="If there are more than this number of rolling objects loaded, the spawner will not spawn any new ones. Note that this includes all instances of the rolling object, even if they were not spawned by this spawner." comment2="If set to 0, it will continuously spawn objects."/>
     <value nybble="11-12" title="Delay" comment="This is the delay between consecutive objects. The unit is half a second (30 frames), with a default of 3 seconds (180 frames). Note that these are real seconds, not in-game timer ticks" comment2="Note that this is the number of frames when there are no(?) objects of the specified type loaded."/>

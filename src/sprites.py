@@ -32,7 +32,7 @@ class SpriteImage_WoodenPlatform(SLib.SpriteImage):  # 23, 31, 50, 103, 106, 122
     def __init__(self, parent, scale=1.5):
         super().__init__(parent, scale)
         self.spritebox.shown = False
-        self.xOffset = -2 / 1.5
+        self.xOffset = -2 / self.scale
         self.color = 0
 
     @staticmethod
@@ -63,7 +63,7 @@ class SpriteImage_WoodenPlatform(SLib.SpriteImage):  # 23, 31, 50, 103, 106, 122
 
         if self.width > 32:
             x = 25 if color == 'Bone' else 26
-            painter.drawTiledPixmap(x, 0, int((self.width * 1.5) - 44), int(self.height * 1.5), ImageCache[color + 'PlatformM'])
+            painter.drawTiledPixmap(x, 0, int((self.width * self.scale) - 44), int(self.height * self.scale), ImageCache[color + 'PlatformM'])
 
         if self.width == 24:
             # replicate glitch effect for some platforms
@@ -72,7 +72,7 @@ class SpriteImage_WoodenPlatform(SLib.SpriteImage):  # 23, 31, 50, 103, 106, 122
         else:
             # normal rendering
             offs = 4 if color == 'Bone' else 3
-            painter.drawPixmap(round((self.width - 16) * 1.5 - offs), 0, ImageCache[color + 'PlatformR'])
+            painter.drawPixmap(round((self.width - 16) * self.scale - offs), 0, ImageCache[color + 'PlatformR'])
             painter.drawPixmap(0, 0, ImageCache[color + 'PlatformL'])
 
 
@@ -104,10 +104,10 @@ class SpriteImage_DSStoneBlock(SLib.SpriteImage):  # 27, 28
         self.height = (16 << ((byte5 & 0x30) >> 4)) - 4
 
     def paint(self, painter):
-        middle_width = int((self.width - 32) * 1.5)
-        middle_height = int((self.height * 1.5) - 16)
-        bottom_y = int((self.height * 1.5) - 8)
-        right_x = int((self.width - 16) * 1.5)
+        middle_width = int((self.width - 32) * self.scale)
+        middle_height = int((self.height * self.scale) - 16)
+        bottom_y = int((self.height * self.scale) - 8)
+        right_x = int((self.width - 16) * self.scale)
 
         painter.drawPixmap(0, 0, ImageCache['DSBlockTopLeft'])
         painter.drawTiledPixmap(24, 0, middle_width, 8, ImageCache['DSBlockTop'])
@@ -212,8 +212,8 @@ class SpriteImage_OldStoneBlock(SLib.SpriteImage):  # 30, 81, 82, 83, 84, 85, 86
     def paint(self, painter):
         blockX = 0
         blockY = 0
-        width = self.width * 1.5
-        height = self.height * 1.5
+        width = self.width * self.scale
+        height = self.height * self.scale
 
         if self.spikesL:  # left spikes
             painter.drawTiledPixmap(0, 0, 24, int(height), ImageCache['SpikeL'])
@@ -297,7 +297,7 @@ class SpriteImage_LiquidOrFog(SLib.SpriteImage):  # 53, 64, 138, 139, 216, 358, 
 
         # Create the fill_rect (the area where the liquid or fog should be)
         fill_rect = QtCore.QRectF(zoneRect)
-        fill_rect.setTop(self.top * 1.5)
+        fill_rect.setTop(self.top * self.scale)
 
         # Translate the fill_rect to be relative to the zone
         fill_rect.translate(-zoneRect.topLeft())
@@ -409,7 +409,7 @@ class SpriteImage_UnusedBlockPlatform(SLib.SpriteImage):  # 97, 107, 132, 160
 
         pixmap = ImageCache['UnusedPlatformDark'] if self.isDark else ImageCache['UnusedPlatform']
         pixmap = pixmap.scaled(
-            int(self.width * 1.5), int(self.height * 1.5),
+            int(self.width * self.scale), int(self.height * self.scale),
             Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation,
         )
         painter.drawPixmap(0, 0, pixmap)
@@ -422,7 +422,7 @@ class SpriteImage_Amp(SLib.SpriteImage_Static):  # 104, 108
             scale
         )
 
-        self.dimensions = (-5 / 1.5, -5 / 1.5, 34 / 1.5, 34 / 1.5)
+        self.dimensions = (-5 / self.scale, -5 / self.scale, 34 / self.scale, 34 / self.scale)
 
         ampAux = SLib.AuxiliaryImage(parent, 59, 50)
         ampAux.image = ImageCache['Amp']
@@ -442,8 +442,8 @@ class SpriteImage_Skewer(SLib.SpriteImage):  # 137, 140, 141, 142
         super().__init__(parent, scale)
         self.spritebox.shown = False
 
-        self.HorzSpikeLength = ((36 * 16) + 41) / 1.5
-        self.VertSpikeLength = ((36 * 16) + 39) / 1.5
+        self.HorzSpikeLength = ((36 * 16) + 41) / self.scale
+        self.VertSpikeLength = ((36 * 16) + 39) / self.scale
         # (16 mid sections + an end section), accounting for image/sprite size difference
         self.dir = 'down'
 
@@ -507,13 +507,13 @@ class SpriteImage_Skewer(SLib.SpriteImage):  # 137, 140, 141, 142
             painter.drawTiledPixmap(0, endsizeV, widthV, tilesize * tiles, mid)
         elif self.dir == 'down':
             painter.drawTiledPixmap(0, 0, widthV, tilesize * tiles, mid)
-            painter.drawPixmap(0, int((self.height * 1.5) - endsizeV), end)
+            painter.drawPixmap(0, int((self.height * self.scale) - endsizeV), end)
         elif self.dir == 'left':
             painter.drawPixmap(0, 0, end)
             painter.drawTiledPixmap(endsizeH, 0, tilesize * tiles, widthH, mid)
         elif self.dir == 'right':
             painter.drawTiledPixmap(0, 0, tilesize * tiles, widthH, mid)
-            painter.drawPixmap(int((self.width * 1.5) - endsizeH), 0, end)
+            painter.drawPixmap(int((self.width * self.scale) - endsizeH), 0, end)
 
 
 class SpriteImage_ScrewMushroom(SLib.SpriteImage):  # 172, 382
@@ -774,7 +774,7 @@ class SpriteImage_Block(SLib.SpriteImage):  # 207, 208, 209, 221, 255, 256, 402,
             self.aux[1].image = ImageCache[f'BlockContents{contents}'].transformed(transform, QtCore.Qt.TransformationMode.SmoothTransformation)
             self.aux[1].setSize(self.aux[1].image.width(), self.aux[1].image.height())
 
-            self.setSize((self.aux[0].image.width() / 1.5, self.aux[0].image.height() / 1.5))
+            self.setSize((self.aux[0].image.width() / self.scale, self.aux[0].image.height() / self.scale))
 
         # Flip a switch override
         if self.flipOverride:
@@ -784,7 +784,7 @@ class SpriteImage_Block(SLib.SpriteImage):  # 207, 208, 209, 221, 255, 256, 402,
         # Sprite 433 scales the block by 1.5x
         if self.is_water_block:
             self.setOffset((-4, -4))
-            self.setSize((36 / 1.5, 36 / 1.5))
+            self.setSize((36 / self.scale, 36 / self.scale))
 
     def paint(self, painter):
         if self.image is None or not isinstance(self.aux[0], SLib.AuxiliaryImage):
@@ -881,7 +881,7 @@ class SpriteImage_Pipe(SLib.SpriteImage):  # 254, 339, 353, 377, 378, 379, 380, 
 
     def paint(self, painter):
         color = self.color
-        ysize = self.height * 1.5
+        ysize = self.height * self.scale
 
         # Assume moving pipes
         length1 = self.length1 * 24
@@ -1001,8 +1001,8 @@ class SpriteImage_BrownTowerBlock(SLib.SpriteImage):  # 354, 356
         self.height = height * 16 + 16
 
     def paint(self, painter):
-        width = int(self.width * 1.5)
-        height = int(self.height * 1.5)
+        width = int(self.width * self.scale)
+        height = int(self.height * self.scale)
 
         column2x = 24
         column3x = width - 24
@@ -1101,7 +1101,7 @@ class SpriteImage_MassiveSkewer(SLib.SpriteImage):  # 401, 404
         super().__init__(parent, scale)
         self.parent.setZValue(24999) # to see sprites behind it easily
 
-        self.SpikeLength = ((72 * 40) + 136) / 1.5
+        self.SpikeLength = ((72 * 40) + 136) / self.scale
         # (40 mid sections + an end section), accounting for image/sprite size difference
         self.dir = 'down'
 
@@ -1244,7 +1244,7 @@ class SpriteImage_CharacterSpawner(SLib.SpriteImage_StaticMultiple):  # 9
 
         self.offset = (
             -(self.image.width() / 3),
-            -(self.image.height() / 1.5),
+            -(self.image.height() / self.scale),
         )
 
         super().dataChanged()
@@ -1282,7 +1282,7 @@ class SpriteImage_HorzMovingPlatform(SpriteImage_WoodenPlatform):  # 23
     def __init__(self, parent):
         super().__init__(parent, 1.5)
 
-        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / 1.5)
+        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / self.scale)
         self.aux.append(SLib.AuxiliaryTrackObject(parent, self.width, 16, SLib.AuxiliaryTrackObject.Horizontal))
 
     def dataChanged(self):
@@ -1290,9 +1290,9 @@ class SpriteImage_HorzMovingPlatform(SpriteImage_WoodenPlatform):  # 23
             return
 
         # get width and distance
-        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / 1.5)
+        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / self.scale)
         if self.width < 20:
-            self.width = 32 + (4 / 1.5)
+            self.width = 32 + (4 / self.scale)
 
         distance = ((self.parent.spritedata[4] & 0xF) << 4) - 1
 
@@ -1304,7 +1304,7 @@ class SpriteImage_HorzMovingPlatform(SpriteImage_WoodenPlatform):  # 23
             self.aux[0].setPos(0, 0)
         else:
             # platform goes left
-            self.aux[0].setPos(-distance * 1.5, 0)
+            self.aux[0].setPos(-distance * self.scale, 0)
 
         # set color, silver is only used for a value of 1
         self.color = (self.parent.spritedata[3] >> 4) == 1
@@ -1400,7 +1400,7 @@ class SpriteImage_DSStoneBlock_Vert(SpriteImage_DSStoneBlock):  # 27
 
         if (self.parent.spritedata[3] & 1) == 0:
             # block goes up
-            self.aux[0].setPos(0, -distance * 1.5)
+            self.aux[0].setPos(0, -distance * self.scale)
         else:
             # block goes down
             self.aux[0].setPos(0, 0)
@@ -1432,7 +1432,7 @@ class SpriteImage_DSStoneBlock_Horz(SpriteImage_DSStoneBlock):  # 28
             self.aux[0].setPos(0, 0)
         else:
             # block goes left
-            self.aux[0].setPos(-distance * 1.5, 0)
+            self.aux[0].setPos(-distance * self.scale, 0)
 
         self.aux[0].update()
 
@@ -1445,7 +1445,7 @@ class SpriteImage_VertMovingPlatform(SpriteImage_WoodenPlatform):  # 31
     def __init__(self, parent):
         super().__init__(parent, 1.5)
 
-        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / 1.5)
+        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / self.scale)
         self.aux.append(SLib.AuxiliaryTrackObject(parent, self.width, 16, SLib.AuxiliaryTrackObject.Vertical))
 
     def dataChanged(self):
@@ -1453,9 +1453,9 @@ class SpriteImage_VertMovingPlatform(SpriteImage_WoodenPlatform):  # 31
             return
 
         # get width and distance
-        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / 1.5)
+        self.width = (((self.parent.spritedata[5] & 0xF) + 1) << 4) + (4 / self.scale)
         if self.width < 20:
-            self.width = 32 + (4 / 1.5)
+            self.width = 32 + (4 / self.scale)
 
         distance = (self.parent.spritedata[4] & 0xF) << 4
 
@@ -1464,7 +1464,7 @@ class SpriteImage_VertMovingPlatform(SpriteImage_WoodenPlatform):  # 31
 
         if (self.parent.spritedata[3] & 1) == 0:
             # platform goes up
-            self.aux[0].setPos(0, -distance * 1.5)
+            self.aux[0].setPos(0, -distance * self.scale)
         else:
             # platform goes down
             self.aux[0].setPos(0, 0)
@@ -1621,7 +1621,7 @@ class SpriteImage_UnusedSeesaw(SLib.SpriteImage):  # 49
         else:
             self.width = w * 32
         self.image = ImageCache['UnusedPlatformDark'].scaled(
-            int(self.width * 1.5), int(self.height * 1.5),
+            int(self.width * self.scale), int(self.height * self.scale),
             Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation,
         )
         self.xOffset = (8 * 16) - (self.width / 2)
@@ -1648,7 +1648,7 @@ class SpriteImage_UnusedSeesaw(SLib.SpriteImage):  # 49
         spanAngle = realSwingArc * 2
 
         self.aux[0].SetAngle(startAngle, spanAngle)
-        self.aux[0].setPos((self.width / 1.5) - 36, -36)
+        self.aux[0].setPos((self.width / self.scale) - 36, -36)
         self.aux[0].update()
 
     def paint(self, painter):
@@ -1667,7 +1667,7 @@ class SpriteImage_FallingPlatform(SpriteImage_WoodenPlatform):  # 50
         raw_width = self.parent.spritedata[5] & 0xF
         slow = (self.parent.spritedata[5] >> 4) & 1
 
-        self.width = ((raw_width + 1) << 4) + (4 / 1.5)
+        self.width = ((raw_width + 1) << 4) + (4 / self.scale)
         if raw_width == 0:
             # override this for the "glitchy" effect caused by length=0
             self.width = 24
@@ -1676,7 +1676,7 @@ class SpriteImage_FallingPlatform(SpriteImage_WoodenPlatform):  # 50
             if slow:
                 self.xOffset = 0
             else:
-                self.xOffset = -16 * (raw_width >> 1) - 2 / 1.5
+                self.xOffset = -16 * (raw_width >> 1) - 2 / self.scale
 
         # set color
         color = (self.parent.spritedata[3] >> 4) & 3
@@ -1925,7 +1925,7 @@ class SpriteImage_LineTiltGirder(SLib.SpriteImage_StaticMultiple):  # 59
             parent,
             1.5,
             ImageCache['LineGirder'],
-            (-13 / 1.5, -14),
+            (-13 / self.scale, -14),
         )
 
     @staticmethod
@@ -2052,14 +2052,14 @@ class SpriteImage_SpinningFirebar(SLib.SpriteImage):  # 62
 
         # Position the first fireball
         offs_x = 8 if wide_base else 0
-        self.aux[-2].setPos((offs_x * 1.5) + 1, 2)
+        self.aux[-2].setPos((offs_x * self.scale) + 1, 2)
 
         for i in range(len(self.aux) - 2):
             self.aux[i].alpha = 0.0
 
         # Now handle the rest
-        offs = ((12 + offs_x) * 1.5) + 1
-        neg_offs = ((12 - offs_x) * 1.5) - 1
+        offs = ((12 + offs_x) * self.scale) + 1
+        neg_offs = ((12 - offs_x) * self.scale) - 1
 
         for i in range(length - 1):
             _cos = math.cos(0.00390625)
@@ -2070,8 +2070,8 @@ class SpriteImage_SpinningFirebar(SLib.SpriteImage):  # 62
                     self.aux[i + length].alpha = 1.0
                     self.aux[i + length].setPos(-(neg_offs * _cos), 2)
 
-            offs += 12 * 1.5
-            neg_offs += 12 * 1.5
+            offs += 12 * self.scale
+            neg_offs += 12 * self.scale
 
         self.image = ImageCache['FirebarBase'] if not wide_base else ImageCache['FirebarBaseWide']
         self.xOffset = 0 if not wide_base else -8
@@ -2246,10 +2246,10 @@ class SpriteImage_GroundPiranha(SLib.SpriteImage_StaticMultiple):  # 73
 
         upsideDown = self.parent.spritedata[5] & 1
         if not upsideDown:
-            self.yOffset = 14 / 1.5
+            self.yOffset = 14 / self.scale
             self.image = ImageCache['GroundPiranha']
         else:
-            self.yOffset = -2 / 1.5
+            self.yOffset = -2 / self.scale
             self.image = ImageCache['GroundPiranhaU']
 
         super().dataChanged()
@@ -2269,10 +2269,10 @@ class SpriteImage_BigGroundPiranha(SLib.SpriteImage_StaticMultiple):  # 74
 
         upsideDown = self.parent.spritedata[5] & 1
         if not upsideDown:
-            self.yOffset = -46 / 1.5
+            self.yOffset = -46 / self.scale
             self.image = ImageCache['BigGroundPiranha']
         else:
-            self.yOffset = -4 / 1.5
+            self.yOffset = -4 / self.scale
             self.image = ImageCache['BigGroundPiranhaU']
 
         super().dataChanged()
@@ -2292,10 +2292,10 @@ class SpriteImage_GroundFiretrap(SLib.SpriteImage_StaticMultiple):  # 75
 
         upsideDown = self.parent.spritedata[5] & 1
         if not upsideDown:
-            self.yOffset = -13 / 1.5
+            self.yOffset = -13 / self.scale
             self.image = ImageCache['GroundFiretrap']
         else:
-            self.yOffset = -2 / 1.5
+            self.yOffset = -2 / self.scale
             self.image = ImageCache['GroundFiretrapU']
 
         super().dataChanged()
@@ -2315,10 +2315,10 @@ class SpriteImage_BigGroundFiretrap(SLib.SpriteImage_StaticMultiple):  # 76
 
         upsideDown = self.parent.spritedata[5] & 1
         if not upsideDown:
-            self.yOffset = -100 / 1.5
+            self.yOffset = -100 / self.scale
             self.image = ImageCache['BigGroundFiretrap']
         else:
-            self.yOffset = -4 / 1.5
+            self.yOffset = -4 / self.scale
             self.image = ImageCache['BigGroundFiretrapU']
 
         super().dataChanged()
@@ -2453,7 +2453,7 @@ class SpriteImage_BulletBillLauncher(SLib.SpriteImage):  # 92
 
     def paint(self, painter):
         painter.drawPixmap(0, 0, ImageCache['BBLauncherT'])
-        painter.drawTiledPixmap(0, 48, 24, int(self.height * 1.5 - 48), ImageCache['BBLauncherM'])
+        painter.drawTiledPixmap(0, 48, 24, int(self.height * self.scale - 48), ImageCache['BBLauncherM'])
 
 
 class SpriteImage_BanzaiBillLauncher(SLib.SpriteImage_Static):  # 93
@@ -2628,9 +2628,9 @@ class SpriteImage_PlatformGenerator(SpriteImage_WoodenPlatform):  # 103
 
         # adjust offset since each direction is slightly different
         if direction == 0: # up
-            self.yOffset = 22 / 1.5
+            self.yOffset = 22 / self.scale
         elif direction == 1: # down
-            self.yOffset = -22 / 1.5
+            self.yOffset = -22 / self.scale
         else: # right, left
             self.yOffset = 0
 
@@ -2647,15 +2647,15 @@ class SpriteImage_PlatformGenerator(SpriteImage_WoodenPlatform):  # 103
             self.width = 24
             self.xOffset = -4
         else:
-            self.width += 4 / 1.5
-            self.xOffset = -2 / 1.5
+            self.width += 4 / self.scale
+            self.xOffset = -2 / self.scale
 
         self.color = 0
 
         # Draw a direction arrow
         dirStr = ('Up', 'Down', 'Right', 'Left')[self.arrowDir % 4]
         self.aux[0].image = ImageCache[f'DirectionArrow{dirStr}']
-        self.aux[0].setPos(int(((self.width - 16) / 2) * 1.5), 0)
+        self.aux[0].setPos(int(((self.width - 16) / 2) * self.scale), 0)
 
         self.aux[0].setIsBehindSprite(False)
         self.aux[0].alpha = 0.25
@@ -2689,8 +2689,8 @@ class SpriteImage_Pokey(SLib.SpriteImage):  # 105
 
     def paint(self, painter):
         painter.drawPixmap(0, 0, ImageCache['PokeyTop'])
-        painter.drawTiledPixmap(0, 37, 36, int(self.height * 1.5 - 61), ImageCache['PokeyMiddle'])
-        painter.drawPixmap(0, int(self.height * 1.5 - 24), ImageCache['PokeyBottom'])
+        painter.drawTiledPixmap(0, 37, 36, int(self.height * self.scale - 61), ImageCache['PokeyMiddle'])
+        painter.drawPixmap(0, int(self.height * self.scale - 24), ImageCache['PokeyBottom'])
 
 
 class SpriteImage_LinePlatform(SpriteImage_WoodenPlatform):  # 106
@@ -2710,12 +2710,12 @@ class SpriteImage_LinePlatform(SpriteImage_WoodenPlatform):  # 106
             self.width = 24
 
         # reposition platform
-        self.xOffset = 32 - (self.width / 2) - (2 / 1.5)
+        self.xOffset = 32 - (self.width / 2) - (2 / self.scale)
 
         if self.width == 0 or self.width > 24:
-            self.width += 4 / 1.5
+            self.width += 4 / self.scale
         else:
-            self.xOffset += 2 / 1.5
+            self.xOffset += 2 / self.scale
 
         color = (self.parent.spritedata[4] & 0xF0) >> 4
         if color > 1:
@@ -2839,7 +2839,7 @@ class SpriteImage_Sunlight(SLib.SpriteImage):  # 110
                 self.aux[0].realimage = None
                 return
 
-            zoneRect = QtCore.QRectF(zone.objx * 1.5, zone.objy * 1.5, zone.width * 1.5, zone.height * 1.5)
+            zoneRect = QtCore.QRectF(zone.objx * self.scale, zone.objy * self.scale, zone.width * self.scale, zone.height * self.scale)
             scene = self.parent.scene()
             if scene is None:
                 return
@@ -2899,7 +2899,7 @@ class SpriteImage_Flagpole(SLib.SpriteImage):  # 113
 
         self.aux.append(SLib.AuxiliaryImage(parent, 144, 149))
         self.offset = (-34, -144)
-        self.size = (73 / 1.5, 160)
+        self.size = (73 / self.scale, 160)
 
     @staticmethod
     def loadImages():
@@ -3027,12 +3027,12 @@ class SpriteImage_Cheep(SLib.SpriteImage):  # 115
             self.image = ImageCache['CheepRedAtYou']
         else:
             self.image = ImageCache['CheepRedLeft']
-        self.size = (self.image.width() / 1.5, self.image.height() / 1.5)
+        self.size = (self.image.width() / self.scale, self.image.height() / self.scale)
 
         if type == 3:
             distance = ((self.parent.spritedata[3] & 0xF) + 1) * 16
             self.aux[0].setSize((distance * 2) + 16, 16)
-            self.aux[0].setPos(-distance * 1.5, 0)
+            self.aux[0].setPos(-distance * self.scale, 0)
         else:
             self.aux[0].setSize(0, 24)
 
@@ -3077,7 +3077,7 @@ class SpriteImage_CoinCheep(SLib.SpriteImage):  # 116
                 self.image = self.image = ImageCache['CheepRedLeft']
 
         if self.image is not None:
-            self.size = (self.image.width() / 1.5, self.image.height() / 1.5)
+            self.size = (self.image.width() / self.scale, self.image.height() / self.scale)
 
     def paint(self, painter):
         if self.image is None:
@@ -3190,7 +3190,7 @@ class SpriteImage_OneWayPlatform(SpriteImage_WoodenPlatform):  # 122
         width = self.parent.spritedata[5] & 0xF
         if width < 2:
             width = 1
-        self.width = width * 32 + (52 / 1.5)
+        self.width = width * 32 + (52 / self.scale)
 
         self.xOffset = self.width * -0.5
 
@@ -3256,7 +3256,7 @@ class SpriteImage_UnusedCastlePlatform(SLib.SpriteImage):  # 123
         heightInBlocks = widthInBlocks + topRadiusInBlocks
 
         self.aux[0].image = ImageCache['UnusedCastlePlatform'].scaled(widthInBlocks * 24, int(heightInBlocks * 24))
-        self.aux[0].setPos(-(self.aux[0].image.width() / 2), (-topRadiusInBlocks * 16) * 1.5)
+        self.aux[0].setPos(-(self.aux[0].image.width() / 2), (-topRadiusInBlocks * 16) * self.scale)
 
 
 class SpriteImage_FenceKoopaHorz(SLib.SpriteImage_StaticMultiple):  # 125
@@ -3475,7 +3475,7 @@ class SpriteImage_RotBulletLauncher(SLib.SpriteImage):  # 136
         pivots = [pivot1_4, pivot5_8]
         startleft = [startleft1_4, startleft5_8]
 
-        ysize = self.height * 1.5
+        ysize = self.height * self.scale
 
         for piece in range(pieces):
             bitpos = 1 << (piece & 3)
@@ -3657,7 +3657,7 @@ class SpriteImage_FloatingBarrel(SLib.SpriteImage_Static):  # 145
         self.aux.append(floatingBarrelAuxImage)
 
         path = QtGui.QPainterPath()
-        path.lineTo(QtCore.QPointF(self.width * 1.5, 0))
+        path.lineTo(QtCore.QPointF(self.width * self.scale, 0))
 
         self.aux.append(SLib.AuxiliaryPainterPath(parent, path, img.width(),
             SLib.OutlinePen.width() if SLib.OutlinePen else 1, 0, 36))
@@ -3957,8 +3957,8 @@ class SpriteImage_SnakeBlock(SLib.SpriteImage):  # 166
     def paint(self, painter):
         endpiece = ImageCache['SnakeBlock']
         painter.drawPixmap(0, 0, endpiece)
-        painter.drawTiledPixmap(24, 0, int((self.width * 1.5) - 48), 24, ImageCache['SnakeBlock'])
-        painter.drawPixmap(int((self.width * 1.5) - 24), 0, endpiece)
+        painter.drawTiledPixmap(24, 0, int((self.width * self.scale) - 48), 24, ImageCache['SnakeBlock'])
+        painter.drawPixmap(int((self.width * self.scale) - 24), 0, endpiece)
 
 
 class SpriteImage_ChestnutGoomba(SLib.SpriteImage_Static):  # 170
@@ -4451,27 +4451,27 @@ class SpriteImage_MegaUrchin(SLib.SpriteImage_Static):  # 194
 
 
 class SpriteImage_HuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
+    def __init__(self, parent):
+        super().__init__(
+            parent,
+            1.5,
+        )
+        self.yOffset = -5 / self.scale
+
     @staticmethod
     def loadImages():
-        if 'HuckitCrabR' in ImageCache:
-            return
-
-        huckit_crab = SLib.GetImage('huckit_crab.png')
-        if huckit_crab is None:
-            return
-
-        ImageCache['HuckitCrabL'] = QtGui.QPixmap.fromImage(huckit_crab)
-        ImageCache['HuckitCrabR'] = QtGui.QPixmap.fromImage(huckit_crab.mirrored(True, False))
+        SLib.loadIfNotInImageCache('HuckitCrabL', 'huckit_crab_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabR', 'huckit_crab_right.png')
 
     def dataChanged(self):
         direction = self.parent.spritedata[5]
 
         if direction == 1: # Right
             self.image = ImageCache['HuckitCrabR']
-            self.xOffset = 0
+            self.xOffset = -2 / self.scale
         else: # Left
             self.image = ImageCache['HuckitCrabL']
-            self.xOffset = -16
+            self.xOffset = -22 / self.scale
 
         super().dataChanged()
 
@@ -4685,7 +4685,7 @@ class SpriteImage_Chest(SLib.SpriteImage_StaticMultiple):  # 203
     def dataChanged(self):
         pipeAlign = (self.parent.spritedata[2] >> 4) & 1
         if pipeAlign:
-            self.yOffset = -13 / 1.5
+            self.yOffset = -13 / self.scale
         else:
             self.yOffset = -10
 
@@ -5089,15 +5089,15 @@ class SpriteImage_ExtendShroom(SLib.SpriteImage):  # 228
             painter.drawPixmap(0, 0, self.indicator)
             painter.restore()
 
-            painter.drawPixmap(int(self.width * 1.5 / 2 - 24), 0, self.image)
+            painter.drawPixmap(int(self.width * self.scale / 2 - 24), 0, self.image)
         else:
             painter.drawPixmap(0, 0, self.image)
 
         painter.drawTiledPixmap(
-            int((self.width * 1.5) / 2 - 14),
+            int((self.width * self.scale) / 2 - 14),
             48,
             28,
-            int((self.height * 1.5) - 48),
+            int((self.height * self.scale) - 48),
             ImageCache['ExtendShroomStem'],
         )
 
@@ -5175,11 +5175,11 @@ class SpriteImage_WiggleShroom(SLib.SpriteImage):  # 231
             self.height = (distance * 16) + 64
 
     def paint(self, painter):
-        xsize = self.width * 1.5
+        xsize = self.width * self.scale
         painter.drawPixmap(0, 0, self.wiggleleft)
         painter.drawTiledPixmap(18, 0, int(xsize - 36), 24, self.wigglemiddle)
         painter.drawPixmap(int(xsize - 18), 0, self.wiggleright)
-        painter.drawTiledPixmap(int((xsize / 2) - 12), 24, 24, int((self.height * 1.5) - 24), self.wigglestem)
+        painter.drawTiledPixmap(int((xsize / 2) - 12), 24, 24, int((self.height * self.scale) - 24), self.wigglestem)
 
 
 class SpriteImage_MechaKoopa(SLib.SpriteImage_Static):  # 232
@@ -5201,7 +5201,7 @@ class SpriteImage_Bulber(SLib.SpriteImage):  # 233
         super().__init__(parent, 1.5)
         self.spritebox.shown = False
 
-        self.dimensions = (-35 / 1.5, -26 / 1.5, 59, 50)
+        self.dimensions = (-35 / self.scale, -26 / self.scale, 59, 50)
 
         self.aux.append(SLib.AuxiliaryTrackObject(self.parent, 244, 244, SLib.AuxiliaryTrackObject.Horizontal))
 
@@ -5232,15 +5232,15 @@ class SpriteImage_Bulber(SLib.SpriteImage):  # 233
             distance = ((self.parent.spritedata[4] & 0xF) + 1) * 16
             isLeft = (self.parent.spritedata[4] >> 4) & 1
             self.aux[0].setSize((distance * 2) + 48, 16)
-            self.aux[0].setPos((-distance * 1.5) + self.width - 48, self.height)
+            self.aux[0].setPos((-distance * self.scale) + self.width - 48, self.height)
             if isLeft:
                 self.aux[1].image = ImageCache['BulberL']
                 self.aux[1].setPos(-8, 0)
-                self.offset = (-35 / 1.5, -26 / 1.5)
+                self.offset = (-35 / self.scale, -26 / self.scale)
             else:
                 self.aux[1].image = ImageCache['BulberR']
                 self.aux[1].setPos(0, 0)
-                self.offset = (-27 / 1.5, -26 / 1.5)
+                self.offset = (-27 / self.scale, -26 / self.scale)
         else:
             self.aux[0].setSize(0, 24)
             self.aux[1].image = ImageCache['BulberL']
@@ -5367,7 +5367,7 @@ class SpriteImage_CheepFormation(SLib.SpriteImage_Static):  # 247
 
                 xAdj = 1 if isLeft else -1
                 yAdj = 0.75 if doStretch else 1
-                yVal = (i * 32) * 1.5
+                yVal = (i * 32) * self.scale
                 xVal = 0 if formation == 2 else yVal
 
                 if formation == 3: # Upwards Diagonal
@@ -5574,10 +5574,10 @@ class SpriteImage_WalkingPiranha(SLib.SpriteImage_Static):  # 264
         distance = self.parent.spritedata[5] & 0xF
         sideLen = (distance + 2) * 16
 
-        self.aux[0].setPos(6 / 1.5, 112 / 1.5)
+        self.aux[0].setPos(6 / self.scale, 112 / self.scale)
         self.aux[0].setSize(sideLen, 16)
 
-        self.aux[1].setPos(-(sideLen * 1.5) + (42 / 1.5), 112 / 1.5)
+        self.aux[1].setPos(-(sideLen * self.scale) + (42 / self.scale), 112 / self.scale)
         self.aux[1].setSize(sideLen, 16)
 
         self.aux[0].update()
@@ -5611,7 +5611,7 @@ class SpriteImage_RotatingFence(SLib.SpriteImage):  # 266
 
         rotatingFenceAuxImage = SLib.AuxiliaryImage(parent, w, h)
         rotatingFenceAuxImage.image = ImageCache['RotatingFence']
-        rotatingFenceAuxImage.setPos(-((w / 2) + 90) / 1.5, -((h / 2) + 90) / 1.5)
+        rotatingFenceAuxImage.setPos(-((w / 2) + 90) / self.scale, -((h / 2) + 90) / self.scale)
         self.aux.append(rotatingFenceAuxImage)
 
     @staticmethod
@@ -5640,16 +5640,16 @@ class SpriteImage_TiltGrate(SLib.SpriteImage_StaticMultiple):  # 267
             self.size = (166, 69)
 
         if direction == 0:
-            self.offset = (-50 / 1.5, -170 / 1.5)
+            self.offset = (-50 / self.scale, -170 / self.scale)
             self.image = ImageCache['TiltGrateU']
         elif direction == 1:
-            self.offset = (-50 / 1.5, 20 / 1.5)
+            self.offset = (-50 / self.scale, 20 / self.scale)
             self.image = ImageCache['TiltGrateD']
         elif direction == 2:
-            self.offset = (-218 / 1.5, -2 / 1.5)
+            self.offset = (-218 / self.scale, -2 / self.scale)
             self.image = ImageCache['TiltGrateL']
         elif direction == 3:
-            self.offset = (-28 / 1.5, -2 / 1.5)
+            self.offset = (-28 / self.scale, -2 / self.scale)
             self.image = ImageCache['TiltGrateR']
 
         super().dataChanged()
@@ -5739,7 +5739,7 @@ class SpriteImage_ScaredyRat(SLib.SpriteImage):  # 271
             rat = QtGui.QImage(rat)
             rat = QtGui.QPixmap.fromImage(rat.mirrored(True, False))
 
-        painter.drawTiledPixmap(0, 0, int(self.width * 1.5), 24, rat)
+        painter.drawTiledPixmap(0, 0, int(self.width * self.scale), 24, rat)
 
 
 class SpriteImage_IceBro(SLib.SpriteImage_Static):  # 272
@@ -5882,7 +5882,7 @@ class SpriteImage_RiseFallWater(SpriteImage_LiquidOrFog):  # 285
 
         # Create the fill_rect (the area where the liquid or fog should be)
         fill_rect = QtCore.QRectF(zoneRect)
-        fill_rect.setTop(self.top * 1.5)
+        fill_rect.setTop(self.top * self.scale)
 
         # Translate the fill_rect to be relative to the zone
         fill_rect.translate(-zoneRect.topLeft())
@@ -6057,13 +6057,13 @@ class SpriteImage_Parabeetle(SLib.SpriteImage_StaticMultiple):  # 291
 
     def dataChanged(self):
         direction = self.parent.spritedata[5] & 0xf
-        self.yOffset = -8 / 1.5
+        self.yOffset = -8 / self.scale
 
         if direction == 0:  # right
-            self.xOffset = -19 / 1.5
+            self.xOffset = -19 / self.scale
             self.image = ImageCache['ParabeetleRight']
         elif direction in [1, 14]:  # left
-            self.xOffset = -14 / 1.5
+            self.xOffset = -14 / self.scale
             self.image = ImageCache['ParabeetleLeft']
         elif direction in [2, 4, 6, 8, 10]:  # more right
             self.xOffset = -14
@@ -6088,16 +6088,16 @@ class SpriteImage_HeavyParabeetle(SLib.SpriteImage_StaticMultiple):  # 292
     def dataChanged(self):
 
         direction = self.parent.spritedata[5] & 0xf
-        self.yOffset = -85 / 1.5
+        self.yOffset = -85 / self.scale
 
         if direction == 0:  # right
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache['HeavyParabeetleRight']
         elif direction in [1, 14]:  # left
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache['HeavyParabeetleLeft']
         elif direction in [2, 4, 6, 8, 10]:  # more right
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache['HeavyParabeetleMoreRight']
         elif direction in [3, 5, 7, 9, 11, 12, 13, 15]:  # at you
             self.xOffset = -58
@@ -6210,9 +6210,9 @@ class SpriteImage_DragonCoaster(SLib.SpriteImage):  # 297
             painter.drawPixmap(48, 0, ImageCache['DragonHead'])
             painter.drawPixmap(0, 0, ImageCache['DragonTail'])
         else:
-            painter.drawPixmap(int((self.width * 1.5) - 48), 0, ImageCache['DragonHead'])
+            painter.drawPixmap(int((self.width * self.scale) - 48), 0, ImageCache['DragonHead'])
             if raw_size > 1:
-                painter.drawTiledPixmap(48, 0, int((self.width * 1.5) - 96), 24, ImageCache['DragonBody'])
+                painter.drawTiledPixmap(48, 0, int((self.width * self.scale) - 96), 24, ImageCache['DragonBody'])
             painter.drawPixmap(0, 0, ImageCache['DragonTail'])
 
 
@@ -6417,7 +6417,7 @@ class SpriteImage_MontyMole(SLib.SpriteImage_StaticMultiple):  # 303
         notInCave = self.parent.spritedata[5] & 1
         if not notInCave:  # wow, that looks weird
             self.image = ImageCache['MoleCave']
-            self.offset = (-6, -8 / 1.5)
+            self.offset = (-6, -8 / self.scale)
         else:
             self.image = ImageCache['Mole']
             self.offset = (-2, -4)
@@ -6615,7 +6615,7 @@ class SpriteImage_BubbleGen(SLib.SpriteImage):  # 314
             pct = 70.0
         Image = Image.scaledToWidth(int(Image.width() * pct / 100))
 
-        distanceFromTop = (self.parent.objy * 1.5) - zoneRect.topLeft().y()
+        distanceFromTop = (self.parent.objy * self.scale) - zoneRect.topLeft().y()
         rndGen = random.Random()
         rndGen.seed(distanceFromTop + self.parent.objx)  # looks ridiculous without this
 
@@ -6623,9 +6623,9 @@ class SpriteImage_BubbleGen(SLib.SpriteImage):  # 314
         for num in range(numOfBubbles):
             xmod = (rndGen.random() * 2 * bubbleEccentricityX) - bubbleEccentricityX
             ymod = (rndGen.random() * 2 * bubbleEccentricityY) - bubbleEccentricityY
-            x = ((self.parent.objx * 1.5) - zoneRect.topLeft().x()) + xmod + 12 - (Image.width() / 2.0)
+            x = ((self.parent.objx * self.scale) - zoneRect.topLeft().x()) + xmod + 12 - (Image.width() / 2.0)
             y = ((num * 1.0 / numOfBubbles) * distanceFromTop) + ymod
-            if not (0 < y < self.parent.objy * 1.5):
+            if not (0 < y < self.parent.objy * self.scale):
                 continue
             painter.drawPixmap(int(x), int(y), Image)
 
@@ -6669,8 +6669,8 @@ class SpriteImage_BoltBox(SLib.SpriteImage):  # 316
         self.height = ((size & 0xF0) >> 4) * 16 + 32
 
     def paint(self, painter):
-        xsize = int(self.width * 1.5)
-        ysize = int(self.height * 1.5)
+        xsize = int(self.width * self.scale)
+        ysize = int(self.height * self.scale)
 
         painter.drawPixmap(0, 0, ImageCache['BoltBoxTL'])
         painter.drawTiledPixmap(24, 0, xsize - 48, 24, ImageCache['BoltBoxT'])
@@ -7080,13 +7080,13 @@ class SpriteImage_CheepGiant(SLib.SpriteImage):  # 334
             self.image = ImageCache['CheepGiantRedAtYou']
         else:
             self.image = ImageCache['CheepGiantRedLeft']
-        self.size = (self.image.width() / 1.5, self.image.height() / 1.5)
+        self.size = (self.image.width() / self.scale, self.image.height() / self.scale)
         self.xOffset = 0 if type != 5 else -8
 
         if type == 3:
             distance = ((self.parent.spritedata[3] & 0xF) + 1) * 16
             self.aux[0].setSize((distance * 2) + 16, 16)
-            self.aux[0].setPos(-distance * 1.5, 8)
+            self.aux[0].setPos(-distance * self.scale, 8)
         else:
             self.aux[0].setSize(0, 24)
 
@@ -7156,7 +7156,7 @@ class SpriteImage_CheepSchool(SLib.SpriteImage_Static):  # 335
             if not isinstance(aux, SLib.AuxiliaryImage):
                 continue
 
-            aux.setPos((positions[shape][formation][idx][0]-8) * 1.5, (positions[shape][formation][idx][1]-8) * 1.5)
+            aux.setPos((positions[shape][formation][idx][0]-8) * self.scale, (positions[shape][formation][idx][1]-8) * self.scale)
         super().dataChanged()
 
 
@@ -7263,7 +7263,7 @@ class SpriteImage_LemmyKoopa(SLib.SpriteImage_Static):  # 340
 class SpriteImage_BigShell(SLib.SpriteImage_StaticMultiple):  # 341
     def __init__(self, parent):
         super().__init__(parent, 1.5)
-        self.offset = (-149 / 1.5, -217 / 1.5)
+        self.offset = (-149 / self.scale, -217 / self.scale)
 
     @staticmethod
     def loadImages():
@@ -7561,11 +7561,11 @@ class SpriteImage_CrystalBlock(SLib.SpriteImage_StaticMultiple):  # 361
         size = self.parent.spritedata[4] & 3
 
         if size == 0:
-            self.offset = (-7 / 1.5, -10 / 1.5)
+            self.offset = (-7 / self.scale, -10 / self.scale)
         elif size == 1:
-            self.offset = (-8, -8 / 1.5)
+            self.offset = (-8, -8 / self.scale)
         else:
-            self.offset = (-10 / 1.5, -11 / 1.5)
+            self.offset = (-10 / self.scale, -11 / self.scale)
             size = 2
 
         self.image = ImageCache[f'CrystalBlock{size}']
@@ -7577,7 +7577,7 @@ class SpriteImage_ColoredBox(SLib.SpriteImage):  # 362
     def __init__(self, parent):
         super().__init__(parent, 1.5)
         self.spritebox.shown = False
-        self.offset = (-1 / 1.5, -1 / 1.5)
+        self.offset = (-1 / self.scale, -1 / self.scale)
 
     @staticmethod
     def loadImages():
@@ -7594,13 +7594,13 @@ class SpriteImage_ColoredBox(SLib.SpriteImage):  # 362
         width = size >> 4
         height = size & 0xF
 
-        self.width = ((width + 3) * 16) + (2 / 1.5)
-        self.height = ((height + 3) * 16) + (2 / 1.5)
+        self.width = ((width + 3) * 16) + (2 / self.scale)
+        self.height = ((height + 3) * 16) + (2 / self.scale)
 
     def paint(self, painter):
         prefix = f'CBox{self.color}'
-        xsize = int(self.width * 1.5)
-        ysize = int(self.height * 1.5)
+        xsize = int(self.width * self.scale)
+        ysize = int(self.height * self.scale)
 
         painter.drawPixmap(0, 0, ImageCache[prefix + 'TL'])
         painter.drawPixmap(xsize - 25, 0, ImageCache[prefix + 'TR'])
@@ -7684,7 +7684,7 @@ class SpriteImage_FlashRaft(SLib.SpriteImage_StaticMultiple):  # 368
     def __init__(self, parent):
         super().__init__( parent, 1.5, )
 
-        self.dimensions = (-5 / 1.5, 0, 322 / 1.5, 36)
+        self.dimensions = (-5 / self.scale, 0, 322 / self.scale, 36)
 
         flashRaftLampAuxImage = SLib.AuxiliaryImage(parent, 132, 120)
         flashRaftLampAuxImage.image = ImageCache['FlashlightLamp']
@@ -8106,7 +8106,7 @@ class SpriteImage_LemmyBall(SLib.SpriteImage_Static):  # 394
 class SpriteImage_SpinyCheep(SLib.SpriteImage_StaticMultiple):  # 395
     def __init__(self, parent):
         super().__init__(parent, 1.5)
-        self.yOffset = -8 / 1.5
+        self.yOffset = -8 / self.scale
 
     @staticmethod
     def loadImages():
@@ -8124,7 +8124,7 @@ class SpriteImage_SpinyCheep(SLib.SpriteImage_StaticMultiple):  # 395
             self.xOffset = -2
         else:
             self.image = ImageCache['SpinyCheep']
-            self.xOffset = -2 / 1.5
+            self.xOffset = -2 / self.scale
 
 
 class SpriteImage_MoveWhenOn(SLib.SpriteImage):  # 396
@@ -8151,11 +8151,11 @@ class SpriteImage_MoveWhenOn(SLib.SpriteImage):  # 396
         elif self.raw_size == 1:
             self.width = 16
         else:
-            self.xOffset = -2 / 1.5
+            self.xOffset = -2 / self.scale
             self.width = self.raw_size * 16 + 4
 
-        self.height = 28 / 1.5
-        self.yOffset = -2 / 1.5
+        self.height = 28 / self.scale
+        self.yOffset = -2 / self.scale
 
     def paint(self, painter):
         if self.raw_size == 0:
@@ -8168,9 +8168,9 @@ class SpriteImage_MoveWhenOn(SLib.SpriteImage):  # 396
             painter.drawPixmap(0, 2, ImageCache['MoveWhenOnL'])
             if self.raw_size > 2:
                 painter.drawTiledPixmap(26, 2, (self.raw_size - 2) * 24, 24, ImageCache['MoveWhenOnM'])
-            painter.drawPixmap(int((self.width * 1.5) - 28), 2, ImageCache['MoveWhenOnR'])
+            painter.drawPixmap(int((self.width * self.scale) - 28), 2, ImageCache['MoveWhenOnR'])
 
-        center = int((self.width / 2) * 1.5)
+        center = int((self.width / 2) * self.scale)
         painter.drawPixmap(center - 15, 0, ImageCache['MoveWhenOnCEmpty'])
 
 
@@ -8195,8 +8195,8 @@ class SpriteImage_GhostHouseBox(SLib.SpriteImage):  # 397
 
     def paint(self, painter):
         prefix = 'GHBox'
-        xsize = int(self.width * 1.5)
-        ysize = int(self.height * 1.5)
+        xsize = int(self.width * self.scale)
+        ysize = int(self.height * self.scale)
 
         # Corners
         painter.drawPixmap(0, 0, ImageCache[prefix + 'TL'])
@@ -8565,7 +8565,7 @@ class SpriteImage_PalmTree(SLib.SpriteImage_StaticMultiple):  # 424
 
         size = self.parent.spritedata[5] & 7
         self.image = ImageCache[f'PalmTree{size}']
-        self.yOffset = 16 - (self.image.height() / 1.5)
+        self.yOffset = 16 - (self.image.height() / self.scale)
 
         super().dataChanged()
 
@@ -8738,8 +8738,8 @@ class SpriteImage_PurplePole(SLib.SpriteImage):  # 437
 
     def paint(self, painter):
         painter.drawPixmap(0, 0, ImageCache['VertPoleTop'])
-        painter.drawTiledPixmap(0, 24, 24, int(self.height * 1.5 - 48), ImageCache['VertPole'])
-        painter.drawPixmap(0, int(self.height * 1.5 - 24), ImageCache['VertPoleBottom'])
+        painter.drawTiledPixmap(0, 24, 24, int(self.height * self.scale - 48), ImageCache['VertPole'])
+        painter.drawPixmap(0, int(self.height * self.scale - 24), ImageCache['VertPoleBottom'])
 
 
 class SpriteImage_ShapeBlocks(SLib.SpriteImage_StaticMultiple):  # 438
@@ -8780,7 +8780,7 @@ class SpriteImage_ShapeBlocks(SLib.SpriteImage_StaticMultiple):  # 438
         )
 
         self.aux[0].image = ImageCache[f'ShapeBlock{type}']
-        self.aux[0].setSize(sizes[type][0], sizes[type][1], offsets[type][0] * 1.5, offsets[type][1] * 1.5)
+        self.aux[0].setSize(sizes[type][0], sizes[type][1], offsets[type][0] * self.scale, offsets[type][1] * self.scale)
 
         super().dataChanged()
 
@@ -8816,8 +8816,8 @@ class SpriteImage_HorizontalRope(SLib.SpriteImage):  # 440
     def paint(self, painter):
         endpiece = ImageCache['HorzRopeEnd']
         painter.drawPixmap(0, 0, endpiece)
-        painter.drawTiledPixmap(24, 0, int(self.width * 1.5 - 48), 24, ImageCache['HorzRope'])
-        painter.drawPixmap(int(self.width * 1.5 - 24), 0, endpiece)
+        painter.drawTiledPixmap(24, 0, int(self.width * self.scale - 48), 24, ImageCache['HorzRope'])
+        painter.drawPixmap(int(self.width * self.scale - 24), 0, endpiece)
 
 
 class SpriteImage_MushroomPlatform(SLib.SpriteImage):  # 441
@@ -8877,9 +8877,9 @@ class SpriteImage_MushroomPlatform(SLib.SpriteImage):  # 441
                 color = 'Green'
 
         painter.drawPixmap(0, 0, ImageCache[color + 'ShroomL'])
-        painter.drawTiledPixmap(tilesize, 0, int((self.width * 1.5) - (tilesize * 2)), tilesize,
+        painter.drawTiledPixmap(tilesize, 0, int((self.width * self.scale) - (tilesize * 2)), tilesize,
                                 ImageCache[color + 'ShroomM'])
-        painter.drawPixmap(int(self.width * 1.5) - tilesize, 0, ImageCache[color + 'ShroomR'])
+        painter.drawPixmap(int(self.width * self.scale) - tilesize, 0, ImageCache[color + 'ShroomR'])
 
 
 class SpriteImage_ReplayBlock(SLib.SpriteImage_Static):  # 443
@@ -9013,7 +9013,7 @@ class SpriteImage_Seaweed(SLib.SpriteImage_StaticMultiple):  # 453
         self.image = ImageCache[f'Seaweed{size}']
         self.offset = (
             SeaweedXOffsets[size],
-            16 - (self.image.height() / 1.5),
+            16 - (self.image.height() / self.scale),
         )
 
         super().dataChanged()
@@ -9027,7 +9027,7 @@ class SpriteImage_HammerPlatform(SLib.SpriteImage):  # 455
         w, h = ImageCache['HammerPlatform'].width(), ImageCache['HammerPlatform'].height()
         hammerPlatformAuxImage = SLib.AuxiliaryImage(parent, w, h)
         hammerPlatformAuxImage.image = ImageCache['HammerPlatform']
-        hammerPlatformAuxImage.setPos(-24 * 1.5, -8 * 1.5)
+        hammerPlatformAuxImage.setPos(-24 * self.scale, -8 * self.scale)
         self.aux.append(hammerPlatformAuxImage)
 
     @staticmethod
@@ -9063,7 +9063,7 @@ class SpriteImage_SpinningThinBars(SLib.SpriteImage):  # 457
         w, h = ImageCache['SpinningThinBars'].width(), ImageCache['SpinningThinBars'].height()
         spinningThinBarsAuxImage = SLib.AuxiliaryImage(parent, w, h)
         spinningThinBarsAuxImage.image = ImageCache['SpinningThinBars']
-        spinningThinBarsAuxImage.setPos(-115.4 * 1.5, -115.4 * 1.5)
+        spinningThinBarsAuxImage.setPos(-115.4 * self.scale, -115.4 * self.scale)
         self.aux.append(spinningThinBarsAuxImage)
 
     @staticmethod
@@ -9304,8 +9304,8 @@ class SpriteImage_BoltPlatform(SLib.SpriteImage):  # 469
         super().paint(painter)
 
         painter.drawPixmap(0, 0, ImageCache['BoltPlatformL'])
-        painter.drawTiledPixmap(24, 3, int(self.width * 1.5) - 48, 24, ImageCache['BoltPlatformM'])
-        painter.drawPixmap(int(self.width * 1.5) - 24, 0, ImageCache['BoltPlatformR'])
+        painter.drawTiledPixmap(24, 3, int(self.width * self.scale) - 48, 24, ImageCache['BoltPlatformM'])
+        painter.drawPixmap(int(self.width * self.scale) - 24, 0, ImageCache['BoltPlatformR'])
 
 
 class SpriteImage_BoltPlatformWire(SLib.SpriteImage_Static):  # 470

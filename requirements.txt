@@ -1,0 +1,5 @@
+PyQt6 >= 6.9.0
+nsmblib
+
+# Required for building
+pyinstaller

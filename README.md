@@ -28,22 +28,10 @@ This is by far the easiest setup method.
 If you want the very latest features, you can either download the Nightly Build or run Reggie from source.
 
 
-### How to Run Reggie! from Source
+### Running from Source
 
-Download and install the following:
- * Python 3.12 (or newer) - http://www.python.org
- * PyQt 6.9 (or newer) - http://www.riverbankcomputing.co.uk/software/pyqt/intro
-
-Optional dependencies:
- * MinGW (for Windows only) - http://tdm-gcc.tdragon.net
- * Cython 0.25.2 - http://cython.org
- * NSMBLib 0.4 (or newer) - https://github.com/RoadrunnerWMC/NSMBLib-Updated
-
-Then, you can run Reggie by simply executing the following command in a command prompt.
-
-    python3 reggie.py
-
-You can replace `python3` with the path to your Python executable, including the executable name and `reggie.py` with the path to `reggie.py` (including the filename).
+To run Reggie Next from source, see the following guide on the NSMBW Modding Database:
+https://horizon.miraheze.org/wiki/Running_Reggie_from_Source
 
 ### macOS Troubleshooting
 

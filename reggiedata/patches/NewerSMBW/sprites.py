@@ -143,7 +143,7 @@ class SpriteImage_Block(SLib.SpriteImage):  # 207, 208, 209, 221, 255, 256, 402,
             self.aux[1].image = ImageCache[f'BlockContents{contents}'].transformed(transform, QtCore.Qt.TransformationMode.SmoothTransformation)
             self.aux[1].setSize(self.aux[1].image.width(), self.aux[1].image.height())
 
-            self.setSize((self.aux[0].image.width() / 1.5, self.aux[0].image.height() / 1.5))
+            self.setSize((self.aux[0].image.width() / self.scale, self.aux[0].image.height() / self.scale))
 
         # Flip a switch override
         if self.flipOverride:
@@ -153,7 +153,7 @@ class SpriteImage_Block(SLib.SpriteImage):  # 207, 208, 209, 221, 255, 256, 402,
         # Sprite 433 scales the block by 1.5x
         if self.is_water_block:
             self.setOffset((-4, -4))
-            self.setSize((36 / 1.5, 36 / 1.5))
+            self.setSize((36 / self.scale, 36 / self.scale))
 
     def paint(self, painter):
         if self.image is None or not isinstance(self.aux[0], SLib.AuxiliaryImage):
@@ -373,7 +373,7 @@ class SpriteImage_DragonCoasterPiece(SLib.SpriteImage_StaticMultiple): # 18
         self.aux[0].image = ImageCache[f'Dragon{sPiece}'].transformed(transform, QtCore.Qt.TransformationMode.SmoothTransformation)
         self.aux[0].setSize(self.aux[0].image.width(), self.aux[0].image.height(), offs_x, offs_y)
 
-        self.setSize((self.aux[0].image.width() / 1.5, self.aux[0].image.height() / 1.5))
+        self.setSize((self.aux[0].image.width() / self.scale, self.aux[0].image.height() / self.scale))
 
     def paint(self, painter):
         painter.setRenderHint(QtGui.QPainter.RenderHint.SmoothPixmapTransform)
@@ -912,6 +912,7 @@ class SpriteImage_NewerSpikeBall(SLib.SpriteImage_StaticMultiple):  # 63
             parent,
             1.5,
             ImageCache['SpikeBall'],
+            (0, 16)
         )
 
     @staticmethod
@@ -1015,7 +1016,7 @@ class SpriteImage_GiantSpikeBall(SLib.SpriteImage_StaticMultiple):  # 98
             parent,
             1.5,
             ImageCache['GiantSpikeBall'],
-            (-24, -24),
+            (-24, -16)
         )
 
     @staticmethod
@@ -1099,7 +1100,7 @@ class SpriteImage_NewerPokey(SLib.SpriteImage_StaticMultiple):  # 105
                 (-23, -126),# (-35, -189)
                 (-25, -142) # (-38, -213)
             )[height]
-            self.size = (snowman.width() / 1.5, snowman.height() / 1.5)
+            self.size = (snowman.width() / self.scale, snowman.height() / self.scale)
 
         else:
             self.width = 24
@@ -1107,8 +1108,8 @@ class SpriteImage_NewerPokey(SLib.SpriteImage_StaticMultiple):  # 105
             self.offset = (-4, -self.height + 16)
 
             paint.drawPixmap(0, 0, ImageCache[f'Pokey{color}Top'])
-            paint.drawTiledPixmap(0, 37, 36, int(self.height * 1.5 - 61), ImageCache[f'Pokey{color}Middle'])
-            paint.drawPixmap(0, int(self.height * 1.5 - 24), ImageCache[f'Pokey{color}Bottom'])
+            paint.drawTiledPixmap(0, 37, 36, int(self.height * self.scale - 61), ImageCache[f'Pokey{color}Middle'])
+            paint.drawPixmap(0, int(self.height * self.scale - 24), ImageCache[f'Pokey{color}Bottom'])
             self.aux[0].image = pix
 
         paint = None
@@ -1325,9 +1326,9 @@ class SpriteImage_MidwayFlag(SLib.SpriteImage_StaticMultiple):  # 188
 
         self.image = ImageCache[f'MidwayFlag{style}']
         if style == 18:
-            self.offset = (-31 / 1.5, -47 / 1.5)
+            self.offset = (-31 / self.scale, -47 / self.scale)
         else:
-            self.offset = (1 / 1.5, -55 / 1.5)
+            self.offset = (1 / self.scale, -55 / self.scale)
 
         super().dataChanged()
 
@@ -1372,19 +1373,19 @@ class SpriteImage_TileEventNewer(common.SpriteImage_TileEvent):  # 191
 
 
 class SpriteImage_NewerHuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
+    def __init__(self, parent):
+        super().__init__(
+            parent,
+            1.5,
+        )
+        self.yOffset = -5 / self.scale
+
     @staticmethod
     def loadImages():
-        if 'HuckitCrabWhiteR' in ImageCache:
-            return
-        Huckitcrab = SLib.GetImage('huckit_crab.png')
-        Wintercrab = SLib.GetImage('huckit_crab_white.png')
-        if Wintercrab is None:
-            return
-
-        ImageCache['HuckitCrabL'] = QtGui.QPixmap.fromImage(Huckitcrab)
-        ImageCache['HuckitCrabR'] = QtGui.QPixmap.fromImage(Huckitcrab.mirrored(True, False))
-        ImageCache['HuckitCrabWhiteL'] = QtGui.QPixmap.fromImage(Wintercrab)
-        ImageCache['HuckitCrabWhiteR'] = QtGui.QPixmap.fromImage(Wintercrab.mirrored(True, False))
+        SLib.loadIfNotInImageCache('HuckitCrabL', 'huckit_crab_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabR', 'huckit_crab_right.png')
+        SLib.loadIfNotInImageCache('HuckitCrabWhiteL', 'huckit_crab_white_left.png')
+        SLib.loadIfNotInImageCache('HuckitCrabWhiteR', 'huckit_crab_white_right.png')
 
     def dataChanged(self):
         info = self.parent.spritedata[5]
@@ -1395,14 +1396,14 @@ class SpriteImage_NewerHuckitCrab(SLib.SpriteImage_StaticMultiple):  # 195
             return
         if info == 1:
             self.image = ImageCache[f'HuckitCrab{colour}R']
-            self.xOffset = 0
+            self.xOffset = -2 / self.scale
         else:
             if info == 13:
                 self.image = ImageCache[f'HuckitCrab{colour}R']
-                self.xOffset = 0
+                self.xOffset = -2 / self.scale
             else:
                 self.image = ImageCache[f'HuckitCrab{colour}L']
-                self.xOffset = -16
+                self.xOffset = -22 / self.scale
 
         super().dataChanged()
 
@@ -1540,7 +1541,7 @@ class SpriteImage_NewerSpringBlock(SLib.SpriteImage_StaticMultiple):  # 223
 class SpriteImage_NewerBramball(SLib.SpriteImage_StaticMultiple):  # 230
     def __init__(self, parent):
         super().__init__(parent, 1.5)
-        self.offset = (-50 / 1.5, -71 / 1.5)
+        self.offset = (-50 / self.scale, -71 / self.scale)
 
     @staticmethod
     def loadImages():
@@ -1620,11 +1621,11 @@ class SpriteImage_NewerWiggleShroom(SLib.SpriteImage):  # 231
             self.height = (distance * 16) + 64
 
     def paint(self, painter):
-        xsize = self.width * 1.5
+        xsize = self.width * self.scale
         painter.drawPixmap(0, 0, self.wiggleleft)
         painter.drawTiledPixmap(18, 0, int(xsize - 36), 24, self.wigglemiddle)
         painter.drawPixmap(int(xsize - 18), 0, self.wiggleright)
-        painter.drawTiledPixmap(int((xsize / 2) - 12), 24, 24, int((self.height * 1.5) - 24), self.wigglestem)
+        painter.drawTiledPixmap(int((xsize / 2) - 12), 24, 24, int((self.height * self.scale) - 24), self.wigglestem)
 
 
 class SpriteImage_EventBlock(SLib.SpriteImage_Static): # 239
@@ -1801,7 +1802,7 @@ class SpriteImage_NewerParabeetle(SLib.SpriteImage_StaticMultiple):  # 291
             ImageCache[f'Parabeetle{colour}AtYou'] = SLib.GetPixmap(f'parabeetle_{colour}_atyou.png')
 
     def dataChanged(self):
-        self.yOffset = -8 / 1.5
+        self.yOffset = -8 / self.scale
         direction = self.parent.spritedata[5] & 0xf
         colour = self.parent.spritedata[2] & 15
         if colour > 10:
@@ -1809,10 +1810,10 @@ class SpriteImage_NewerParabeetle(SLib.SpriteImage_StaticMultiple):  # 291
 
         colour = ("", "red", "orange", "yellow", "green", "skyblue", "blue", "purple", "black", "white", "pink")[colour]
         if direction == 0:  # right
-            self.xOffset = -19 / 1.5
+            self.xOffset = -19 / self.scale
             self.image = ImageCache[f'Parabeetle{colour}Right']
         elif direction in [1, 14]:  # left
-            self.xOffset = -14 / 1.5
+            self.xOffset = -14 / self.scale
             self.image = ImageCache[f'Parabeetle{colour}Left']
         elif direction in [2, 4, 6, 8, 10]:  # more right
             self.xOffset = -14
@@ -1841,7 +1842,7 @@ class SpriteImage_NewerHeavyParabeetle(SLib.SpriteImage_StaticMultiple):  # 292
             ImageCache[f'HeavyParabeetle{colour}AtYou'] = SLib.GetPixmap(f'heavy_parabeetle_{colour}_atyou.png')
 
     def dataChanged(self):
-        self.yOffset = -85 / 1.5
+        self.yOffset = -85 / self.scale
         direction = self.parent.spritedata[5] & 0xf
         colour = self.parent.spritedata[2] & 15
         if colour > 10:
@@ -1849,13 +1850,13 @@ class SpriteImage_NewerHeavyParabeetle(SLib.SpriteImage_StaticMultiple):  # 292
 
         colour = ("", "red", "orange", "yellow", "green", "skyblue", "blue", "purple", "black", "white", "pink")[colour]
         if direction == 0:  # right
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache[f'HeavyParabeetle{colour}Right']
         elif direction in [1, 14]:  # left
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache[f'HeavyParabeetle{colour}Left']
         elif direction in [2, 4, 6, 8, 10]:  # more right
-            self.xOffset = -58 / 1.5
+            self.xOffset = -58 / self.scale
             self.image = ImageCache[f'HeavyParabeetle{colour}MoreRight']
         elif direction in [3, 5, 7, 9, 11, 12, 13, 15]:  # at you
             self.xOffset = -58
@@ -2140,7 +2141,7 @@ class SpriteImage_Podouble(SLib.SpriteImage):  # 324
 class SpriteImage_NewerBigShell(SLib.SpriteImage_StaticMultiple):  # 341
     def __init__(self, parent):
         super().__init__(parent, 1.5)
-        self.offset = (-149 / 1.5, -217 / 1.5)
+        self.offset = (-149 / self.scale, -217 / self.scale)
 
     @staticmethod
     def loadImages():
