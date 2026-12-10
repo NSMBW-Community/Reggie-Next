@@ -1263,7 +1263,7 @@ class ReggieWindow(QtWidgets.QMainWindow):
                 return False
 
             if not IsValidLevel(check_name):
-                QtWidgets.QMessageBox.warning(None, globals_.trans.string('error.invalid_level.description'), globals_.trans.string('error.title.error'),
+                QtWidgets.QMessageBox.warning(None, globals_.trans.string('error.title.error'), globals_.trans.string('error.invalid_level.description'),
                                               QtWidgets.QMessageBox.StandardButton.Ok)
                 return False
 
