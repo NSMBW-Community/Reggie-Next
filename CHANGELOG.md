@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Game patch files will no longer be written if the file was not modified. This fixes some programs thinking the files were modified.
+- Newly created zones will no longer remain in the level if cancelling the Zones dialog.
+  - This also fixes an issue where creating a new zone, then cancelling the dialog, will not enable the Backgrounds Dialog.
 
 ## [5.0.2] - 2026-11-21
 

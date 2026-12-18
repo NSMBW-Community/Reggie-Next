@@ -25,6 +25,7 @@ class ZonesDialog(QtWidgets.QDialog):
 
         self.tab_widget = QtWidgets.QTabWidget()
         self.zone_tabs: list[ZoneTab] = []
+        self.zone_id = len(globals_.Area.zones)
 
         # Make tabs
         for zone in globals_.Area.zones:
@@ -139,8 +140,11 @@ class ZonesDialog(QtWidgets.QDialog):
             if result == QtWidgets.QMessageBox.StandardButton.No:
                 return
 
-        zone = ZoneItem.CreateZone(256, 256)
-        name = globals_.trans.string('common.zone_num', ('[num]', zone.id + 1))
+        # Not adding this to the scene to prevent small issues
+        # It'll be added later when we save the zones back to the area
+        zone = ZoneItem.CreateZone(256, 256, add_to_scene=False)
+        self.zone_id += 1
+        name = globals_.trans.string('common.zone_num', ('[num]', self.zone_id))
 
         tab = ZoneTab(zone)
         self.zone_tabs.append(tab)
@@ -160,11 +164,12 @@ class ZonesDialog(QtWidgets.QDialog):
             if result == QtWidgets.QMessageBox.StandardButton.No:
                 return
 
-        zone = ZoneItem.CreateZone(256, 256)
+        zone = ZoneItem.CreateZone(256, 256, add_to_scene=False)
+        self.zone_id += 1
         widget = cast(ZoneTab, self.tab_widget.widget(self.tab_widget.currentIndex()))
         widget.copy_zone_data(zone, self.tab_widget.currentIndex())
 
-        name = globals_.trans.string('common.zone_num', ('[num]', zone.id + 1))
+        name = globals_.trans.string('common.zone_num', ('[num]', self.zone_id))
 
         tab = ZoneTab(zone)
         self.zone_tabs.append(tab)
@@ -185,6 +190,8 @@ class ZonesDialog(QtWidgets.QDialog):
         index = self.tab_widget.currentIndex()
         self.tab_widget.removeTab(index)
         self.zone_tabs.pop(index)
+
+        self.zone_id -= 1
         self.set_button_state()
 
     def set_button_state(self) -> None:
